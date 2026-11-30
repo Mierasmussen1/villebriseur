@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{NAVN}} – Villebriseur</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,300&family=Jost:wght@300;400&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="side">
+    <button class="icon-btn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
+  </div>
+  <a href="index.html" class="logo">Villebriseur</a>
+  <nav class="side caps" aria-label="Konto og kurv">
+    <a href="#">Søg</a>
+    <a href="#">Kurv (<span data-cart-count>0</span>)</a>
+  </nav>
+</header>
+
+<main class="pdp">
+  <div class="gallery">
+<!--GALLERI-->
+  </div>
+
+  <div class="buybox">
+    <div class="buybox-title">
+      <h1>{{NAVN}}</h1>
+      <span>{{PRIS}} kr</span>
+    </div>
+
+    <fieldset class="field">
+      <legend class="field-label caps" id="color-name">{{FOERSTE_FARVE}}</legend>
+      <div class="swatches">
+<!--FARVER-->
+      </div>
+    </fieldset>
+
+    <div class="field">
+      <div class="field-row caps">
+        <span id="size-label">Størrelse</span>
+        <a href="#">Guide</a>
+      </div>
+      <div class="sizes" role="group" aria-labelledby="size-label">
+        <button class="size" aria-pressed="false">36</button>
+        <button class="size" aria-pressed="false">37</button>
+        <button class="size" aria-pressed="false">38</button>
+        <button class="size" aria-pressed="false">39</button>
+        <button class="size" aria-pressed="false">40</button>
+        <button class="size" aria-pressed="false">41</button>
+        <button class="size" aria-pressed="false">42</button>
+      </div>
+    </div>
+
+    <button class="cta" id="cta">Vælg størrelse</button>
+
+    <div class="accordion">
+      <div class="accordion-item">
+        <button class="caps" aria-expanded="false" aria-controls="acc-1"><span>Detaljer</span><span class="sign" aria-hidden="true">+</span></button>
+        <p id="acc-1" hidden>[Kort om modellen og pasformen.]</p>
+      </div>
+      <div class="accordion-item">
+        <button class="caps" aria-expanded="false" aria-controls="acc-2"><span>Materialer &amp; pleje</span><span class="sign" aria-hidden="true">+</span></button>
+        <p id="acc-2" hidden>[Overdel, for, sål og pleje.]</p>
+      </div>
+      <div class="accordion-item">
+        <button class="caps" aria-expanded="false" aria-controls="acc-3"><span>Levering &amp; retur</span><span class="sign" aria-hidden="true">+</span></button>
+        <p id="acc-3" hidden>[Leveringstid, fragt og retur.]</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<section class="related" aria-label="Du kan også lide">
+  <div class="product-grid">
+<!--RELATEREDE-->
+  </div>
+</section>
+
+<footer class="site-footer tight">
+<!--FOOTER-->
+</footer>
+
+<script src="cart.js"></script>
+<script>
+(function () {
+  let size = null;
+  let added = false;
+  const cta = document.getElementById('cta');
+  const colorName = document.getElementById('color-name');
+
+  function updateCta() {
+    cta.textContent = added ? 'Tilføjet' : (size ? 'Læg i kurv' : 'Vælg størrelse');
+  }
+
+  document.querySelectorAll('.swatch').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.swatch').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      colorName.textContent = btn.dataset.color;
+      added = false; updateCta();
+    });
+  });
+
+  document.querySelectorAll('.size').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.size').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      size = btn.textContent;
+      added = false; updateCta();
+    });
+  });
+
+  cta.addEventListener('click', () => {
+    if (!size || added) return;
+    added = true;
+    window.VBCart.add();
+    updateCta();
+  });
+
+  document.querySelectorAll('.accordion-item > button').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.accordion-item > button').forEach((b) => {
+        b.setAttribute('aria-expanded', 'false');
+        b.querySelector('.sign').textContent = '+';
+        document.getElementById(b.getAttribute('aria-controls')).hidden = true;
+      });
+      if (!open) {
+        btn.setAttribute('aria-expanded', 'true');
+        btn.querySelector('.sign').textContent = '−';
+        document.getElementById(btn.getAttribute('aria-controls')).hidden = false;
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>

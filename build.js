@@ -1,0 +1,136 @@
+// Bygger Villebriseur-siderne.
+//
+//   node build.js
+//
+// Læser produkter.json, skabelonerne i src/ og billederne i images/, og skriver
+// index.html + én produktside pr. produkt (produkt-<id>.html) i denne mappe.
+// Alle stilarter, scripts og billeder bygges ind i hver side, så den kan åbnes
+// alene – også uden de andre filer ved siden af.
+//
+// Produktbilleder: læg dem i images/produkter/<id>/. De vises i filnavnsorden
+// (01.jpg, 02.jpg, ...). Kortbilledet (forsiden og "relaterede produkter") er
+// kort.jpg, hvis den findes – ellers det første billede. .jpg, .jpeg, .png og
+// .webp virker.
+//
+// Relaterede produkter: som standard de andre produkter. Et produkt kan i
+// produkter.json have "relaterede": [{ "id": "...", "billede": "images/..." }]
+// for at vælge præcis hvilke kort (og hvilke billeder) der vises.
+
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = __dirname;
+const SRC = path.join(ROOT, 'src');
+const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
+
+const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'produkter.json'), 'utf8'));
+const css = fs.readFileSync(path.join(SRC, 'styles.css'), 'utf8');
+const cart = fs.readFileSync(path.join(SRC, 'cart.js'), 'utf8');
+
+const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const pageFor = (p) => `produkt-${p.id}.html`;
+
+const isImage = (f) => MIME[path.extname(f).toLowerCase()];
+const isCardFile = (f) => /^kort\./i.test(f);
+const productDir = (p) => path.join(ROOT, 'images', 'produkter', p.id);
+
+// Galleribilleder (uden kort.*), i filnavnsorden
+function imagesFor(p) {
+  const dir = productDir(p);
+  if (!fs.existsSync(dir)) return [];
+  return fs.readdirSync(dir)
+    .filter((f) => isImage(f) && !isCardFile(f))
+    .sort((a, b) => a.localeCompare(b, 'da', { numeric: true }))
+    .map((f, i) => ({
+      src: `images/produkter/${p.id}/${f}`,
+      alt: (p.billedtekster && p.billedtekster[i]) || `${p.navn}, billede ${i + 1}`,
+    }));
+}
+
+function cardImageFor(p) {
+  const dir = productDir(p);
+  const kort = fs.existsSync(dir) && fs.readdirSync(dir).find((f) => isImage(f) && isCardFile(f));
+  if (kort) return { src: `images/produkter/${p.id}/${kort}`, alt: p.korttekst || p.navn };
+  return imagesFor(p)[0];
+}
+
+function card(p, override) {
+  const img = override && override.billede
+    ? { src: override.billede, alt: override.tekst || p.navn }
+    : cardImageFor(p);
+  const name = (override && override.navn) || p.navn;
+  const pic = img
+    ? `<img src="${img.src}" alt="${esc(img.alt)}">`
+    : `<span class="img-placeholder" aria-hidden="true"></span>`;
+  return `    <a href="${pageFor(p)}" class="product-card">
+      ${pic}
+      <span class="meta"><span>${esc(name)}</span><span class="price">${esc(p.pris)} kr</span></span>
+    </a>`;
+}
+
+const footer = `    <nav class="footer-nav caps" aria-label="Footer">
+      <a href="#">Kontakt</a>
+      <a href="#">Fragt &amp; retur</a>
+      <a href="#">Betingelser</a>
+      <a href="#">Instagram</a>
+    </nav>
+    <div class="wordmark" role="img" aria-label="Villebriseur">
+      ${'VILLEBRISEUR'.split('').map((c) => `<span aria-hidden="true">${c}</span>`).join('')}
+    </div>
+    <span class="copyright">© 2026 Villebriseur</span>`;
+
+// Indlejrer stilark, cart-script og alle lokale billeder i siden.
+function inline(html) {
+  html = html.replace('<link rel="stylesheet" href="styles.css">', () => `<style>\n${css}</style>`);
+  html = html.replace('<script src="cart.js"></script>', () => `<script>\n${cart}</script>`);
+  return html.replace(/src="(images\/[^"]+)"/g, (m, rel) => {
+    const file = path.join(ROOT, rel);
+    const mime = MIME[path.extname(file).toLowerCase()];
+    return `src="data:${mime};base64,${fs.readFileSync(file).toString('base64')}"`;
+  });
+}
+
+function write(name, html) {
+  const out = inline(html);
+  fs.writeFileSync(path.join(ROOT, name), out);
+  console.log(`${name.padEnd(28)} ${Math.round(out.length / 1024)} KB`);
+}
+
+// Forside
+const indexTpl = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
+write('index.html', indexTpl
+  .replace('<!--PRODUKTER-->', () => products.map((p) => card(p)).join('\n'))
+  .replace('<!--FOOTER-->', () => footer));
+
+// Fjern gamle produktsider, så slettede produkter ikke hænger ved
+for (const f of fs.readdirSync(ROOT)) {
+  if (/^produkt-.+\.html$/.test(f)) fs.unlinkSync(path.join(ROOT, f));
+}
+
+// Produktsider
+const productTpl = fs.readFileSync(path.join(SRC, 'produkt.html'), 'utf8');
+for (const p of products) {
+  const imgs = imagesFor(p);
+  if (!imgs.length) console.warn(`  ! Ingen billeder i images/produkter/${p.id}/`);
+  const gallery = imgs.map((im) => `    <img src="${im.src}" alt="${esc(im.alt)}">`).join('\n');
+  const colors = p.farver.map((c, i) =>
+    `        <button class="swatch" data-color="${esc(c.navn)}" aria-pressed="${i === 0}" aria-label="${esc(c.navn)}"><span style="background:${esc(c.hex)}"></span></button>`
+  ).join('\n');
+  const byId = Object.fromEntries(products.map((o) => [o.id, o]));
+  const related = (p.relaterede
+    ? p.relaterede.map((r) => {
+        if (!byId[r.id]) throw new Error(`Ukendt produkt "${r.id}" i relaterede for ${p.id}`);
+        return card(byId[r.id], r);
+      })
+    : products.filter((o) => o.id !== p.id).slice(0, 4).map((o) => card(o))
+  ).join('\n');
+
+  write(pageFor(p), productTpl
+    .replace(/\{\{NAVN\}\}/g, () => esc(p.navn))
+    .replace('{{PRIS}}', () => esc(p.pris))
+    .replace('{{FOERSTE_FARVE}}', () => esc(p.farver[0].navn))
+    .replace('<!--GALLERI-->', () => gallery)
+    .replace('<!--FARVER-->', () => colors)
+    .replace('<!--RELATEREDE-->', () => related)
+    .replace('<!--FOOTER-->', () => footer));
+}
