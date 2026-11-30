@@ -102,10 +102,11 @@ function inline(html) {
   html = html.replace('<link rel="stylesheet" href="styles.css">', () => `<style>\n${css}</style>`);
   html = html.replace(/<script src="([\w-]+\.js)"><\/script>/g, (m, file) =>
     `<script>\n${fs.readFileSync(path.join(SRC, file), 'utf8')}</script>`);
-  return html.replace(/src="(images\/[^"]+)"/g, (m, rel) => {
+  // src="images/..." og srcset="images/..." (til <picture>)
+  return html.replace(/(src|srcset)="(images\/[^"]+)"/g, (m, attr, rel) => {
     const file = path.join(ROOT, rel);
     const mime = MIME[path.extname(file).toLowerCase()];
-    return `src="data:${mime};base64,${fs.readFileSync(file).toString('base64')}"`;
+    return `${attr}="data:${mime};base64,${fs.readFileSync(file).toString('base64')}"`;
   });
 }
 
