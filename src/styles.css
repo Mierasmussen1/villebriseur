@@ -55,8 +55,10 @@ img { display: block; }
 }
 
 /* Hero */
-.hero { position: relative; height: 900px; background: #B9AA98; overflow: hidden; }
-.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 100%; }
+/* Billederne følger deres egne proportioner (aspect-ratio) i stedet for faste
+   højder, så motivet – hoved og sko – er med på alle skærmbredder. */
+.hero { position: relative; aspect-ratio: 3 / 2; background: #B9AA98; overflow: hidden; }
+.hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
 .hero-link { position: absolute; left: var(--gutter); bottom: 36px; padding: 14px 0; }
 
 /* Store billedfelter med hvid etiket */
@@ -70,16 +72,17 @@ img { display: block; }
 .tile:hover > span { opacity: .6; }
 
 .tile-pair { display: flex; flex-wrap: wrap; }
-.tile-pair .tile { flex: 1 1 360px; height: 880px; }
-.tile-about { height: 820px; }
+.tile-pair .tile { flex: 1 1 360px; aspect-ratio: 4 / 5; }
+/* Højt billede i fuld bredde: beskæres altid lidt – fokus holdes på skoene */
+.tile-about { height: clamp(480px, 57vw, 820px); }
 .tile-about > img { object-position: 50% 68%; }
-.tile-packaging { height: 720px; background: #CBBBAE; }
+.tile-packaging { aspect-ratio: 1759 / 894; background: #CBBBAE; }
 
 /* Produktgitter */
 .products { padding: 140px var(--gutter); }
 .product-grid { display: flex; flex-wrap: wrap; gap: 16px; }
 .product-card { flex: 1 1 240px; display: flex; flex-direction: column; gap: 16px; }
-.product-card img { width: 100%; height: 440px; object-fit: cover; }
+.product-card img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 .product-card .meta {
   display: flex; justify-content: space-between; gap: 12px;
   font-size: 12px; letter-spacing: .12em; text-transform: uppercase;
@@ -118,10 +121,10 @@ img { display: block; }
   flex: 999 1 560px; min-width: 0;
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px;
 }
-.gallery img { width: 100%; height: 640px; object-fit: cover; }
+.gallery img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 /* Ulige antal billeder: det første fylder hele bredden, så gitteret går op */
-.gallery img:first-child:nth-last-child(odd) { grid-column: 1 / -1; height: 820px; }
-.img-placeholder { display: block; width: 100%; height: 440px; background: #EEEAE6; }
+.gallery img:first-child:nth-last-child(odd) { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+.img-placeholder { display: block; width: 100%; aspect-ratio: 4 / 5; background: #EEEAE6; }
 .buybox {
   flex: 1 1 360px; max-width: 440px; padding: 56px var(--gutter);
   display: flex; flex-direction: column; gap: 40px;
@@ -175,13 +178,13 @@ img { display: block; }
   :root { --gutter: 16px; }
   .site-header { padding-top: 16px; padding-bottom: 16px; }
   .site-header nav { gap: 16px; }
-  .hero { height: 640px; }
-  .tile-pair .tile { height: 560px; }
-  .tile-about, .tile-packaging { height: 480px; }
+  /* Kvadratisk udsnit centreret om modellen: både hoved og sko er med */
+  /* Headeren (76px) ligger over billedet i stedet for oven på ansigtet */
+  .hero { aspect-ratio: auto; height: calc(100vw + 76px); background: var(--paper); }
+  .hero > img { top: 76px; height: calc(100% - 76px); object-position: 55% 50%; }
+  .tile { padding-top: 20px; padding-bottom: 20px; }
+  .tile-about { height: 480px; }
   .products { padding-top: 80px; padding-bottom: 80px; }
-  .product-card img { height: 360px; }
-  .gallery img { height: 320px; }
-  .gallery img:first-child:nth-last-child(odd) { height: 420px; }
   .buybox { position: static; max-width: none; padding-top: 32px; padding-bottom: 32px; }
   .related { padding-top: 80px; }
   .site-footer, .site-footer.tight { padding-top: 80px; gap: 64px; }
