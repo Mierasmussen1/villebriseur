@@ -13,18 +13,21 @@
 
 <header class="site-header">
   <div class="side">
-    <button class="icon-btn" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
+    <button class="icon-btn" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
   </div>
   <a href="index.html" class="logo">Villebriseur</a>
   <nav class="side caps" aria-label="Konto og kurv">
-    <a href="#">Søg</a>
+    <a href="#" class="hide-mobile">Søg</a>
     <a href="#">Kurv (<span data-cart-count>0</span>)</a>
   </nav>
 </header>
 
 <main class="pdp">
-  <div class="gallery">
+  <div class="gallery-wrap">
+    <div class="gallery" tabindex="0" aria-label="Produktbilleder">
 <!--GALLERI-->
+    </div>
+    <p class="gallery-count caps" aria-hidden="true"><span data-gallery-index>1</span> / {{ANTAL_BILLEDER}}</p>
   </div>
 
   <div class="buybox">
@@ -85,7 +88,10 @@
 <!--FOOTER-->
 </footer>
 
+<!--MENU-->
+
 <script src="cart.js"></script>
+<script src="site.js"></script>
 <script>
 (function () {
   let size = null;

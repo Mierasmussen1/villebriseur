@@ -25,7 +25,6 @@ const MIME = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png',
 
 const products = JSON.parse(fs.readFileSync(path.join(ROOT, 'produkter.json'), 'utf8'));
 const css = fs.readFileSync(path.join(SRC, 'styles.css'), 'utf8');
-const cart = fs.readFileSync(path.join(SRC, 'cart.js'), 'utf8');
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const pageFor = (p) => `produkt-${p.id}.html`;
@@ -79,10 +78,30 @@ const footer = `    <nav class="footer-nav caps" aria-label="Footer">
     </div>
     <span class="copyright">© 2026 Villebriseur</span>`;
 
-// Indlejrer stilark, cart-script og alle lokale billeder i siden.
+// Menuen (åbnes fra header-knappen) – samme på alle sider
+const menu = `<dialog class="menu" id="site-menu" aria-label="Menu">
+  <div class="menu-head">
+    <a href="index.html" class="logo">Villebriseur</a>
+    <button class="icon-btn menu-close" data-menu-close aria-label="Luk menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+  </div>
+  <nav class="menu-nav caps" aria-label="Hovedmenu">
+    <a href="#">Nyheder</a>
+    <a href="#">Shop alle</a>
+    <p class="menu-label">Sko</p>
+${products.map((p) => `    <a href="${pageFor(p)}">${esc(p.navn)}</a>`).join('\n')}
+    <p class="menu-label">Villebriseur</p>
+    <a href="#">Om Villebriseur</a>
+    <a href="#">Emballage</a>
+    <a href="#">Søg</a>
+    <a href="#">Kontakt</a>
+  </nav>
+</dialog>`;
+
+// Indlejrer stilark, scripts fra src/ og alle lokale billeder i siden.
 function inline(html) {
   html = html.replace('<link rel="stylesheet" href="styles.css">', () => `<style>\n${css}</style>`);
-  html = html.replace('<script src="cart.js"></script>', () => `<script>\n${cart}</script>`);
+  html = html.replace(/<script src="([\w-]+\.js)"><\/script>/g, (m, file) =>
+    `<script>\n${fs.readFileSync(path.join(SRC, file), 'utf8')}</script>`);
   return html.replace(/src="(images\/[^"]+)"/g, (m, rel) => {
     const file = path.join(ROOT, rel);
     const mime = MIME[path.extname(file).toLowerCase()];
@@ -100,6 +119,7 @@ function write(name, html) {
 const indexTpl = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8');
 write('index.html', indexTpl
   .replace('<!--PRODUKTER-->', () => products.map((p) => card(p)).join('\n'))
+  .replace('<!--MENU-->', () => menu)
   .replace('<!--FOOTER-->', () => footer));
 
 // Fjern gamle produktsider, så slettede produkter ikke hænger ved
@@ -130,7 +150,9 @@ for (const p of products) {
     .replace('{{PRIS}}', () => esc(p.pris))
     .replace('{{FOERSTE_FARVE}}', () => esc(p.farver[0].navn))
     .replace('<!--GALLERI-->', () => gallery)
+    .replace('{{ANTAL_BILLEDER}}', () => String(imgs.length))
     .replace('<!--FARVER-->', () => colors)
     .replace('<!--RELATEREDE-->', () => related)
+    .replace('<!--MENU-->', () => menu)
     .replace('<!--FOOTER-->', () => footer));
 }
