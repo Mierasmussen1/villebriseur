@@ -42,7 +42,7 @@ function imagesFor(p) {
     .sort((a, b) => a.localeCompare(b, 'da', { numeric: true }))
     .map((f, i) => ({
       src: `images/produkter/${p.id}/${f}`,
-      alt: (p.billedtekster && p.billedtekster[i]) || `${p.navn}, billede ${i + 1}`,
+      alt: (p.billedtekster && p.billedtekster[i]) || `${p.navn}, image ${i + 1}`,
     }));
 }
 
@@ -63,14 +63,14 @@ function card(p, override) {
     : `<span class="img-placeholder" aria-hidden="true"></span>`;
   return `    <a href="${pageFor(p)}" class="product-card">
       ${pic}
-      <span class="meta"><span>${esc(name)}</span><span class="price">${esc(p.pris)} kr</span></span>
+      <span class="meta"><span>${esc(name)}</span><span class="price">${esc(p.pris)} DKK</span></span>
     </a>`;
 }
 
 const footer = `    <nav class="footer-nav caps" aria-label="Footer">
-      <a href="#">Kontakt</a>
-      <a href="#">Fragt &amp; retur</a>
-      <a href="#">Betingelser</a>
+      <a href="#">Contact</a>
+      <a href="#">Shipping &amp; returns</a>
+      <a href="#">Terms</a>
       <a href="#">Instagram</a>
     </nav>
     <div class="wordmark" role="img" aria-label="Villebriseur">
@@ -82,18 +82,18 @@ const footer = `    <nav class="footer-nav caps" aria-label="Footer">
 const menu = `<dialog class="menu" id="site-menu" aria-label="Menu">
   <div class="menu-head">
     <a href="index.html" class="logo"><img src="images/logo.png" alt="Villebriseur" width="250" height="16"></a>
-    <button class="icon-btn menu-close" data-menu-close aria-label="Luk menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+    <button class="icon-btn menu-close" data-menu-close aria-label="Close menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
-  <nav class="menu-nav caps" aria-label="Hovedmenu">
-    <a href="#">Nyheder</a>
-    <a href="#">Shop alle</a>
-    <p class="menu-label">Sko</p>
+  <nav class="menu-nav caps" aria-label="Main menu">
+    <a href="#">New in</a>
+    <a href="#">Shop all</a>
+    <p class="menu-label">Shoes</p>
 ${products.map((p) => `    <a href="${pageFor(p)}">${esc(p.navn)}</a>`).join('\n')}
     <p class="menu-label">Villebriseur</p>
-    <a href="#">Om Villebriseur</a>
-    <a href="#">Emballage</a>
-    <a href="#">Søg</a>
-    <a href="#">Kontakt</a>
+    <a href="#">About Villebriseur</a>
+    <a href="#">Packaging</a>
+    <a href="#">Search</a>
+    <a href="#">Contact</a>
   </nav>
 </dialog>`;
 

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,22 +14,23 @@
 <header class="site-header">
   <div class="side">
     <button class="icon-btn menu-toggle" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
-    <nav class="main-nav caps" aria-label="Hovedmenu">
-      <a href="index.html">Forside</a>
-      <a href="#">Kollektion</a>
+    <nav class="main-nav caps" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="#">Collections</a>
       <a href="#">Shop</a>
     </nav>
   </div>
   <a href="index.html" class="logo"><img src="images/logo.png" alt="Villebriseur" width="250" height="16"></a>
-  <nav class="side caps" aria-label="Konto og kurv">
-    <a href="#" class="hide-mobile">Søg</a>
-    <a href="#">Kurv (<span data-cart-count>0</span>)</a>
+  <nav class="side account-nav caps" aria-label="Search, account and cart">
+    <a href="#" class="hide-mobile">Search</a>
+    <a href="#" class="hide-mobile">Account</a>
+    <a href="#">Cart (<span data-cart-count>0</span>)</a>
   </nav>
 </header>
 
 <main class="pdp">
   <div class="gallery-wrap">
-    <div class="gallery" tabindex="0" aria-label="Produktbilleder">
+    <div class="gallery" tabindex="0" aria-label="Product images">
 <!--GALLERI-->
     </div>
     <p class="gallery-count caps" aria-hidden="true"><span data-gallery-index>1</span> / {{ANTAL_BILLEDER}}</p>
@@ -38,7 +39,7 @@
   <div class="buybox">
     <div class="buybox-title">
       <h1>{{NAVN}}</h1>
-      <span>{{PRIS}} kr</span>
+      <span>{{PRIS}} DKK</span>
     </div>
 
     <fieldset class="field">
@@ -50,8 +51,8 @@
 
     <div class="field">
       <div class="field-row caps">
-        <span id="size-label">Størrelse</span>
-        <a href="#">Guide</a>
+        <span id="size-label">Size</span>
+        <a href="#">Size guide</a>
       </div>
       <div class="sizes" role="group" aria-labelledby="size-label">
         <button class="size" aria-pressed="false">36</button>
@@ -64,26 +65,26 @@
       </div>
     </div>
 
-    <button class="cta" id="cta">Vælg størrelse</button>
+    <button class="cta" id="cta">Select size</button>
 
     <div class="accordion">
       <div class="accordion-item">
-        <button class="caps" aria-expanded="false" aria-controls="acc-1"><span>Detaljer</span><span class="sign" aria-hidden="true">+</span></button>
-        <p id="acc-1" hidden>[Kort om modellen og pasformen.]</p>
+        <button class="caps" aria-expanded="false" aria-controls="acc-1"><span>Details</span><span class="sign" aria-hidden="true">+</span></button>
+        <p id="acc-1" hidden>[About the style and fit.]</p>
       </div>
       <div class="accordion-item">
-        <button class="caps" aria-expanded="false" aria-controls="acc-2"><span>Materialer &amp; pleje</span><span class="sign" aria-hidden="true">+</span></button>
-        <p id="acc-2" hidden>[Overdel, for, sål og pleje.]</p>
+        <button class="caps" aria-expanded="false" aria-controls="acc-2"><span>Materials &amp; care</span><span class="sign" aria-hidden="true">+</span></button>
+        <p id="acc-2" hidden>[Upper, lining, sole and care.]</p>
       </div>
       <div class="accordion-item">
-        <button class="caps" aria-expanded="false" aria-controls="acc-3"><span>Levering &amp; retur</span><span class="sign" aria-hidden="true">+</span></button>
-        <p id="acc-3" hidden>[Leveringstid, fragt og retur.]</p>
+        <button class="caps" aria-expanded="false" aria-controls="acc-3"><span>Shipping &amp; returns</span><span class="sign" aria-hidden="true">+</span></button>
+        <p id="acc-3" hidden>[Delivery times, shipping and returns.]</p>
       </div>
     </div>
   </div>
 </main>
 
-<section class="related" aria-label="Du kan også lide">
+<section class="related" aria-label="You may also like">
   <div class="product-grid">
 <!--RELATEREDE-->
   </div>
@@ -105,7 +106,7 @@
   const colorName = document.getElementById('color-name');
 
   function updateCta() {
-    cta.textContent = added ? 'Tilføjet' : (size ? 'Læg i kurv' : 'Vælg størrelse');
+    cta.textContent = added ? 'Added' : (size ? 'Add to cart' : 'Select size');
   }
 
   document.querySelectorAll('.swatch').forEach((btn) => {

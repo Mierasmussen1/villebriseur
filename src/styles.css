@@ -50,11 +50,18 @@ img { display: block; }
   display: flex; justify-content: flex-start; gap: 24px;
   font-family: var(--f-serif); font-weight: 500; font-size: 10.2px; letter-spacing: .06em;
 }
-.main-nav a {
+/* Search, Account og Cart: serif, under hinanden i højre side */
+.site-header .account-nav {
+  display: grid; justify-content: end; justify-items: start; gap: 0;
+  font-variant-numeric: lining-nums;
+  font-family: var(--f-serif); font-weight: 500; font-size: 10.2px; letter-spacing: .06em;
+}
+.site-header .account-nav a { padding: 5px 0; }
+.main-nav a, .account-nav a {
   text-decoration: underline 1px transparent; text-underline-offset: 6px;
   transition: text-decoration-color .2s;
 }
-.main-nav a:hover { opacity: 1; text-decoration-color: currentColor; }
+.main-nav a:hover, .account-nav a:hover { opacity: 1; text-decoration-color: currentColor; }
 .main-nav a[aria-current="page"] { text-decoration-color: currentColor; }
 .site-header .menu-toggle { display: none; }
 .icon-btn {
@@ -96,6 +103,8 @@ img { display: block; }
 .hero { position: relative; aspect-ratio: 3 / 2; background: #B9AA98; overflow: hidden; }
 .hero picture { position: absolute; inset: 0; }
 .hero img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 82%; }
+/* De ekstra hero-billeder under den første (uden header ovenpå) */
+.hero-extra > img { position: absolute; inset: 0; }
 .hero-link { position: absolute; left: var(--gutter); bottom: 36px; padding: 14px 0; }
 
 /* Store billedfelter med hvid etiket */
@@ -216,10 +225,12 @@ img { display: block; }
   .site-header nav { gap: 16px; }
   .site-header .logo img { height: 10px; }
   .site-header .main-nav { display: none; }
+  .site-header .account-nav a { padding: 14px 0; }
   .site-header .menu-toggle { display: flex; }
   /* Fuldskærms-hero med et stående billede (hero-mobil.jpg) */
   .hero { aspect-ratio: auto; height: 100vh; height: 100svh; min-height: 520px; }
-  .hero img { object-position: 22% 50%; }
+  .hero img { object-position: var(--pos-m, 22% 50%); }
+  .hero-extra::before { content: none; }
   /* Blød lys toning øverst, så menu og kurv kan læses oven på billedet */
   .hero::before {
     content: ""; position: absolute; inset: 0 0 auto 0; height: 140px; z-index: 1;

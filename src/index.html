@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="da">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,58 +13,50 @@
 
 <section class="hero">
   <picture>
-    <img src="images/forside-graa.jpg" alt="Hvide pumps og lang hvid frakke i bevægelse på et stengulv">
+    <img src="images/forside-graa.jpg" alt="White pumps and a long white coat in motion on a stone floor">
   </picture>
   <header class="site-header overlay">
     <div class="side">
       <button class="icon-btn menu-toggle" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
-      <nav class="main-nav caps" aria-label="Hovedmenu">
-        <a href="index.html" aria-current="page">Forside</a>
-        <a href="#">Kollektion</a>
+      <nav class="main-nav caps" aria-label="Main menu">
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="#">Collections</a>
         <a href="#">Shop</a>
       </nav>
     </div>
     <a href="index.html" class="logo"><img src="images/logo.png" alt="Villebriseur" width="250" height="16"></a>
-    <nav class="side caps" aria-label="Konto og kurv">
-      <a href="#" class="hide-mobile">Søg</a>
-      <a href="#">Kurv (<span data-cart-count>0</span>)</a>
+    <nav class="side account-nav caps" aria-label="Search, account and cart">
+      <a href="#" class="hide-mobile">Search</a>
+      <a href="#" class="hide-mobile">Account</a>
+      <a href="#">Cart (<span data-cart-count>0</span>)</a>
     </nav>
   </header>
-  <a href="#" class="hero-link caps-wide">Kollektion 01</a>
+  <a href="#" class="hero-link caps-wide">Collection 01</a>
 </section>
 
-<section class="tile-pair">
-  <a href="#" class="tile caps-wide" style="background:#CDBFAE">
-    <img src="images/nyheder.jpg" alt="Villebriseur sandaler på stensokkel">
-    <span>Nyheder</span>
-  </a>
-  <a href="#" class="tile caps-wide" style="background:#DCC7B5">
-    <img src="images/shop-alle.jpg" alt="Sorte mules med rynket vamp på stensokkel">
-    <span>Shop alle</span>
-  </a>
+<section class="hero hero-extra">
+  <img src="images/hero-sandal-graa.jpg" alt="Dark brown Villebriseur sandal with ankle strap, side and front view" loading="lazy">
+  <a href="produkt-sandal.html" class="hero-link caps-wide">The Sandal</a>
 </section>
 
-<section class="products" aria-label="Udvalgte produkter">
-  <div class="product-grid">
-<!--PRODUKTER-->
-  </div>
+<section class="hero hero-extra">
+  <picture>
+    <source media="(max-width: 720px)" srcset="images/hero-mobil.jpg">
+    <img src="images/hero.jpg" alt="Model in a black dress and fur jacket wearing Villebriseur sandals" loading="lazy" style="--pos-m: 55% 50%">
+  </picture>
+  <a href="#" class="hero-link caps-wide">Shop all</a>
 </section>
 
-<a href="#" class="tile tile-about caps-wide">
-  <img src="images/om.jpg" alt="Villebriseur sandaler og sort nederdel i sollys">
-  <span>Om Villebriseur</span>
-</a>
-
-<a href="#" class="tile tile-packaging caps-wide">
-  <img src="images/emballage.jpg" alt="Villebriseur skoæske med monogram og åben æske med silkepapir">
-  <span>Emballage</span>
-</a>
+<section class="hero hero-extra">
+  <img src="images/hero-pump-graa.jpg" alt="Dark brown Villebriseur pump with ankle strap, side and front view" loading="lazy">
+  <a href="#" class="hero-link caps-wide">New in</a>
+</section>
 
 <footer class="site-footer">
-  <form class="newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Tak';">
-    <label for="nl-email" class="sr-only">E-mail</label>
-    <input id="nl-email" type="email" required placeholder="Nyhedsbrev — e-mail">
-    <button type="submit" class="caps-wide">Tilmeld</button>
+  <form class="newsletter" onsubmit="event.preventDefault(); this.querySelector('button').textContent = 'Thank you';">
+    <label for="nl-email" class="sr-only">Email</label>
+    <input id="nl-email" type="email" required placeholder="Newsletter — email">
+    <button type="submit" class="caps-wide">Subscribe</button>
   </form>
   <div class="footer-bottom">
 <!--FOOTER-->

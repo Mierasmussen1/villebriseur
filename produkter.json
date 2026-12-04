@@ -2,59 +2,59 @@
   {
     "id": "sandal",
     "navn": "Sandal",
-    "pris": "[PRIS]",
+    "pris": "[PRICE]",
     "farver": [
-      { "navn": "Sort", "hex": "#111111" },
-      { "navn": "Mørkebrun", "hex": "#3B2A20" },
+      { "navn": "Black", "hex": "#111111" },
+      { "navn": "Dark brown", "hex": "#3B2A20" },
       { "navn": "Sand", "hex": "#CDB79A" }
     ],
-    "korttekst": "Sandal i sort læder, set fra siden",
+    "korttekst": "Sandal in black leather, side view",
     "billedtekster": [
-      "Sandalerne som par, set forfra",
-      "Sandalen båret med sorte jeans",
-      "Model sidder på stentrapper i Villebriseur sandaler",
-      "Nærbillede af tåpartiet i sort læder"
+      "The sandals as a pair, front view",
+      "The sandal worn with black jeans",
+      "Model sitting on stone steps in Villebriseur sandals",
+      "Close-up of the black leather toe"
     ],
     "relaterede": [
-      { "id": "mule-sort", "navn": "Mule, sort", "billede": "images/produkter/mule-sort/05.jpg", "tekst": "Sort mule med sløjfe, set fra siden" },
-      { "id": "mule-brun", "navn": "Mule, brun", "billede": "images/produkter/mule-brun/02.jpg", "tekst": "Brun mule med krydsede remme, set fra siden" },
-      { "id": "mule-sort", "navn": "Mule med sløjfe", "billede": "images/produkter/mule-sort/07.jpg", "tekst": "Nærbillede af sort mule med rynket vamp og sløjfe" },
-      { "id": "mule-sort", "navn": "Mule, sort", "billede": "images/produkter/mule-sort/06.jpg", "tekst": "Sort mule med rynket vamp og skulpturel hæl, set fra siden" }
+      { "id": "mule-sort", "navn": "Mule, black", "billede": "images/produkter/mule-sort/05.jpg", "tekst": "Black mule with bow, side view" },
+      { "id": "mule-brun", "navn": "Mule, brown", "billede": "images/produkter/mule-brun/02.jpg", "tekst": "Brown mule with crossed straps, side view" },
+      { "id": "mule-sort", "navn": "Mule with bow", "billede": "images/produkter/mule-sort/07.jpg", "tekst": "Close-up of a black mule with ruched vamp and bow" },
+      { "id": "mule-sort", "navn": "Mule, black", "billede": "images/produkter/mule-sort/06.jpg", "tekst": "Black mule with ruched vamp and sculptural heel, side view" }
     ]
   },
   {
     "id": "mule-brun",
-    "navn": "Mule, brun",
-    "pris": "[PRIS]",
-    "farver": [{ "navn": "Brun", "hex": "#5C3A26" }],
+    "navn": "Mule, brown",
+    "pris": "[PRICE]",
+    "farver": [{ "navn": "Brown", "hex": "#5C3A26" }],
     "billedtekster": [
-      "Brun mule i blankt læder med krydsede remme, set ovenfra",
-      "Brun mule med krydsede remme, set fra siden"
+      "Brown patent leather mule with crossed straps, top view",
+      "Brown mule with crossed straps, side view"
     ]
   },
   {
     "id": "mule-sort",
-    "navn": "Mule, sort",
-    "pris": "[PRIS]",
-    "farver": [{ "navn": "Sort", "hex": "#111111" }],
+    "navn": "Mule, black",
+    "pris": "[PRICE]",
+    "farver": [{ "navn": "Black", "hex": "#111111" }],
     "billedtekster": [
-      "Sort læderkitten mule med rynket vamp og sløjfe",
-      "Sort mule med sløjfe på travertinsokkel",
-      "Sorte mules med rynket vamp på stensokkel",
-      "Mules båret med lys, flagrende nederdel",
-      "Sort mule med sløjfe, set fra siden",
-      "Sort mule med rynket vamp og skulpturel hæl, set fra siden",
-      "Nærbillede af sort mule med rynket vamp og sløjfe"
+      "Black kid leather mule with ruched vamp and bow",
+      "Black mule with bow on a travertine plinth",
+      "Black mules with ruched vamp on a stone plinth",
+      "Mules worn with a light, flowing skirt",
+      "Black mule with bow, side view",
+      "Black mule with ruched vamp and sculptural heel, side view",
+      "Close-up of a black mule with ruched vamp and bow"
     ]
   },
   {
     "id": "mule-moerkebrun",
-    "navn": "Mule, mørkebrun",
-    "pris": "[PRIS]",
-    "farver": [{ "navn": "Mørkebrun", "hex": "#3B2A20" }],
+    "navn": "Mule, dark brown",
+    "pris": "[PRICE]",
+    "farver": [{ "navn": "Dark brown", "hex": "#3B2A20" }],
     "billedtekster": [
-      "Mørkebrun mule med krydsede remme og lav hæl, set fra siden",
-      "Mørkebrune mules med krydsede remme, set ovenfra"
+      "Dark brown mule with crossed straps and low heel, side view",
+      "Dark brown mules with crossed straps, top view"
     ]
   }
 ]
