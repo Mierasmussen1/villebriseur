@@ -6,7 +6,7 @@
 <title>Mule, brun – Villebriseur</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,300&family=Jost:wght@300;400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@150,300&family=Cormorant+Garamond:wght@400;500&family=Jost:wght@300;400&display=swap">
 <style>
 /* Villebriseur – fælles stilark */
 :root {
@@ -17,6 +17,7 @@
   --line: #E2E0DD;
   --f-body: 'Jost', sans-serif;
   --f-logo: 'Anybody', 'Jost', sans-serif;
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
   --gutter: 40px;
 }
 
@@ -54,6 +55,18 @@ img { display: block; }
 .site-header .side { flex: 1 1 0; display: flex; }
 .site-header nav { justify-content: flex-end; gap: 24px; }
 .site-header nav a { padding: 14px 0; }
+/* Hovedmenu som tekstlinks (burgeren bruges kun på mobil) */
+.site-header .main-nav {
+  display: flex; justify-content: flex-start; gap: 24px;
+  font-family: var(--f-serif); font-weight: 500; font-size: 10.2px; letter-spacing: .06em;
+}
+.main-nav a {
+  text-decoration: underline 1px transparent; text-underline-offset: 6px;
+  transition: text-decoration-color .2s;
+}
+.main-nav a:hover { opacity: 1; text-decoration-color: currentColor; }
+.main-nav a[aria-current="page"] { text-decoration-color: currentColor; }
+.site-header .menu-toggle { display: none; }
 .icon-btn {
   width: 44px; height: 44px; margin-left: -10px;
   display: flex; align-items: center; justify-content: center;
@@ -63,6 +76,9 @@ img { display: block; }
   font-family: var(--f-logo); font-weight: 300; font-stretch: 150%;
   font-size: 15px; letter-spacing: .12em; margin-right: -.12em; text-transform: uppercase;
 }
+/* Logoet er et billede (images/logo.png) */
+.logo:has(img) { margin-right: 0; line-height: 0; }
+.site-header .logo img, .menu-head .logo img { display: block; position: static; height: 12px; width: auto; max-width: none; object-fit: contain; }
 
 /* Menu: panel fra venstre på desktop, fuld skærm på mobil */
 .menu {
@@ -208,6 +224,9 @@ img { display: block; }
   :root { --gutter: 16px; }
   .site-header { padding-top: 16px; padding-bottom: 16px; }
   .site-header nav { gap: 16px; }
+  .site-header .logo img { height: 10px; }
+  .site-header .main-nav { display: none; }
+  .site-header .menu-toggle { display: flex; }
   /* Fuldskærms-hero med et stående billede (hero-mobil.jpg) */
   .hero { aspect-ratio: auto; height: 100vh; height: 100svh; min-height: 520px; }
   .hero img { object-position: 55% 50%; }
@@ -257,9 +276,14 @@ img { display: block; }
 
 <header class="site-header">
   <div class="side">
-    <button class="icon-btn" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
+    <button class="icon-btn menu-toggle" data-menu-open aria-controls="site-menu" aria-expanded="false" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M3 9h18M3 15h18"/></svg></button>
+    <nav class="main-nav caps" aria-label="Hovedmenu">
+      <a href="index.html">Forside</a>
+      <a href="#">Kollektion</a>
+      <a href="#">Shop</a>
+    </nav>
   </div>
-  <a href="index.html" class="logo">Villebriseur</a>
+  <a href="index.html" class="logo"><img src="data:image/png;base64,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" alt="Villebriseur" width="250" height="16"></a>
   <nav class="side caps" aria-label="Konto og kurv">
     <a href="#" class="hide-mobile">Søg</a>
     <a href="#">Kurv (<span data-cart-count>0</span>)</a>
@@ -355,7 +379,7 @@ img { display: block; }
 
 <dialog class="menu" id="site-menu" aria-label="Menu">
   <div class="menu-head">
-    <a href="index.html" class="logo">Villebriseur</a>
+    <a href="index.html" class="logo"><img src="data:image/png;base64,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" alt="Villebriseur" width="250" height="16"></a>
     <button class="icon-btn menu-close" data-menu-close aria-label="Luk menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   </div>
   <nav class="menu-nav caps" aria-label="Hovedmenu">

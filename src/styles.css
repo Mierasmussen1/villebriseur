@@ -7,6 +7,7 @@
   --line: #E2E0DD;
   --f-body: 'Jost', sans-serif;
   --f-logo: 'Anybody', 'Jost', sans-serif;
+  --f-serif: 'Cormorant Garamond', Georgia, serif;
   --gutter: 40px;
 }
 
@@ -44,6 +45,18 @@ img { display: block; }
 .site-header .side { flex: 1 1 0; display: flex; }
 .site-header nav { justify-content: flex-end; gap: 24px; }
 .site-header nav a { padding: 14px 0; }
+/* Hovedmenu som tekstlinks (burgeren bruges kun på mobil) */
+.site-header .main-nav {
+  display: flex; justify-content: flex-start; gap: 24px;
+  font-family: var(--f-serif); font-weight: 500; font-size: 10.2px; letter-spacing: .06em;
+}
+.main-nav a {
+  text-decoration: underline 1px transparent; text-underline-offset: 6px;
+  transition: text-decoration-color .2s;
+}
+.main-nav a:hover { opacity: 1; text-decoration-color: currentColor; }
+.main-nav a[aria-current="page"] { text-decoration-color: currentColor; }
+.site-header .menu-toggle { display: none; }
 .icon-btn {
   width: 44px; height: 44px; margin-left: -10px;
   display: flex; align-items: center; justify-content: center;
@@ -53,6 +66,9 @@ img { display: block; }
   font-family: var(--f-logo); font-weight: 300; font-stretch: 150%;
   font-size: 15px; letter-spacing: .12em; margin-right: -.12em; text-transform: uppercase;
 }
+/* Logoet er et billede (images/logo.png) */
+.logo:has(img) { margin-right: 0; line-height: 0; }
+.site-header .logo img, .menu-head .logo img { display: block; position: static; height: 12px; width: auto; max-width: none; object-fit: contain; }
 
 /* Menu: panel fra venstre på desktop, fuld skærm på mobil */
 .menu {
@@ -198,6 +214,9 @@ img { display: block; }
   :root { --gutter: 16px; }
   .site-header { padding-top: 16px; padding-bottom: 16px; }
   .site-header nav { gap: 16px; }
+  .site-header .logo img { height: 10px; }
+  .site-header .main-nav { display: none; }
+  .site-header .menu-toggle { display: flex; }
   /* Fuldskærms-hero med et stående billede (hero-mobil.jpg) */
   .hero { aspect-ratio: auto; height: 100vh; height: 100svh; min-height: 520px; }
   .hero img { object-position: 55% 50%; }
